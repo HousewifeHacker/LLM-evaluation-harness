@@ -9,23 +9,26 @@ from dotenv import load_dotenv
 load_dotenv()
 
 genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-MODEL_NAME = "gemini-3.1-flash-lite-preview"
-
-model = genai.GenerativeModel(MODEL_NAME)
+models = os.getenv("AI_MODELS").split(",")
 
 df = pd.read_csv("data/eval_questions.csv")
 
 responses = []
 
-for _, row in tqdm(df.iterrows(), total=len(df)):
+for model_name in models:
 
-    response = model.generate_content(row["question"])
+    model = genai.GenerativeModel(model_name)
 
-    responses.append({
-        "id": row["id"],
-        "question": row["question"],
-        "expected": row["expected_answer"],
-        "model_answer": response.text
-    })
+    for _, row in tqdm(df.iterrows(), total=len(df)):
+
+        response = model.generate_content(row["question"])
+
+        responses.append({
+            "id": row["id"],
+            "question": row["question"],
+            "expected": row["expected_answer"],
+            "model": model_name,
+            "model_answer": response.text
+        })
 
 pd.DataFrame(responses).to_csv("results/responses.csv", index=False)

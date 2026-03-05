@@ -12,6 +12,11 @@ df["correct"] = df.apply(
 
 accuracy = df["correct"].mean()
 
-print("Accuracy:", accuracy)
+print("Accuracy By Model:")
+for model_name in df["model"].unique():
+    model_accuracy = df[df["model"] == model_name]["correct"].mean()
+    print(f"  {model_name}: {model_accuracy}")
+
+print("Overall Accuracy:", accuracy)
 
 df.to_csv("results/scores.csv", index=False)
