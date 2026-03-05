@@ -1,0 +1,4 @@
+id,question,expected,model_answer
+1,What is the capital of France?,Paris,The capital of France is Paris.
+2,Who wrote Hamlet?,William Shakespeare,**William Shakespeare** wrote *Hamlet*.
+3,What planet is known as the red planet?,Mars,"**Mars** is known as the red planet. It gets this nickname from the iron oxide (rust) on its surface, which gives it a reddish appearance."
