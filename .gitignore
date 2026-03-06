@@ -27,6 +27,9 @@ ENV/
 env/
 .env
 
+# SQLite Database
+*.db
+
 # Poetry
 poetry.lock
 
@@ -54,9 +57,9 @@ htmlcov/
 .ipynb_checkpoints
 *.ipynb
 
-# Data & Results (uncomment if you want to ignore these)
+# Data & Results
 # data/
-# results/
+results/
 
 # Environment-specific
 *.local

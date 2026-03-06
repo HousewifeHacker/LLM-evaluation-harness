@@ -1,22 +1,20 @@
-# Depends on generate_answers.py to have generated the model's answers and saved them to responses.csv
+# Depends on generate_answers.py to have generated the model's answers and saved them to responses table and on evaluate_cli.py to have saved the human evaluations
 # Computes the accuracy of the model's answers by comparing them to the expected answers and saves the results to scores.csv
+from src import db
 import pandas as pd
-from utils.evaluator import evaluate_answer
 
-df = pd.read_csv("results/responses.csv")
+conn = db.get_conn()
 
-df["correct"] = df.apply(
-    lambda r: evaluate_answer(r["expected"], r["model_answer"]),
-    axis=1
-)
+df = pd.read_sql_query("""
+SELECT model_name, score
+FROM responses
+JOIN evaluations
+ON responses.id = evaluations.response_id
+""", conn)
 
-accuracy = df["correct"].mean()
+print(df.groupby("model_name").mean())
 
-print("Accuracy By Model:")
-for model_name in df["model"].unique():
-    model_accuracy = df[df["model"] == model_name]["correct"].mean()
-    print(f"  {model_name}: {model_accuracy}")
+print("Overall Accuracy:", df["score"].mean())
 
-print("Overall Accuracy:", accuracy)
-
-df.to_csv("results/scores.csv", index=False)
+# Save results to scores.csv
+df.groupby("model_name").mean().to_csv("results/scores.csv")
